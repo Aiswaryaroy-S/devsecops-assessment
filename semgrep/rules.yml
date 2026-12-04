@@ -1,0 +1,7 @@
+rules:
+  - id: python.sql-query-string-formatting
+    languages:
+      - python
+    severity: ERROR
+    message: "Potential SQL injection: use parameterized queries instead of string formatting."
+    pattern: $QUERY = $SQL % $USER

@@ -1,0 +1,22 @@
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+cosign.key
+
+# Python temporary files
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Logs and temporary files
+*.log
+.DS_Store
+
+# Cosign private key and downloaded binary
+cosign/cosign.key
+cosign-linux-amd64
