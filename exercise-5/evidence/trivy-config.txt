@@ -1,0 +1,83 @@
+2026-12-05T14:47:39Z	INFO	[misconfig] Misconfiguration scanning is enabled
+2026-12-05T14:47:39Z	INFO	[checks-client] Need to update the checks bundle
+2026-12-05T14:47:39Z	INFO	[checks-client] Downloading the checks bundle...
+79.25 KiB / 234.57 KiB [-------------------->_______________________________________] 33.78% ? p/s ?234.57 KiB / 234.57 KiB [--------------------------------------------------------->] 100.00% ? p/s ?234.57 KiB / 234.57 KiB [---------------------------------------------] 100.00% 623.69 KiB p/s 600ms2026-12-05T14:47:46Z	INFO	Detected config files	num=1
+
+Report Summary
+
+┌─────────────────────┬────────────┬───────────────────┐
+│       Target        │    Type    │ Misconfigurations │
+├─────────────────────┼────────────┼───────────────────┤
+│ hardened-nginx.yaml │ kubernetes │         3         │
+└─────────────────────┴────────────┴───────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+hardened-nginx.yaml (kubernetes)
+================================
+Tests: 98 (SUCCESSES: 95, FAILURES: 3)
+Failures: 3 (UNKNOWN: 0, LOW: 2, MEDIUM: 1, HIGH: 0, CRITICAL: 0)
+
+KSV-0020 (LOW): Container 'nginx' of Deployment 'secure-nginx' should set 'securityContext.runAsUser' > 10000
+════════════════════════════════════════
+Force the container to run with user ID > 10000 to avoid conflicts with the host’s user table.
+
+See https://avd.aquasec.com/misconfig/ksv-0020
+────────────────────────────────────────
+ hardened-nginx.yaml:32-57
+────────────────────────────────────────
+  32 ┌         - name: nginx
+  33 │           image: docker.io/nginxinc/nginx-unprivileged@sha256:7377697a821c131a924a7105fafbe7414db4e9fcc77a6f08f776f33f141ec3f8
+  34 │           ports:
+  35 │             - name: http
+  36 │               containerPort: 8080
+  37 │           securityContext:
+  38 │             allowPrivilegeEscalation: false
+  39 │             privileged: false
+  40 └             readOnlyRootFilesystem: true
+  ..
+────────────────────────────────────────
+
+
+KSV-0021 (LOW): Container 'nginx' of Deployment 'secure-nginx' should set 'securityContext.runAsGroup' > 10000
+════════════════════════════════════════
+Force the container to run with group ID > 10000 to avoid conflicts with the host’s user table.
+
+See https://avd.aquasec.com/misconfig/ksv-0021
+────────────────────────────────────────
+ hardened-nginx.yaml:32-57
+────────────────────────────────────────
+  32 ┌         - name: nginx
+  33 │           image: docker.io/nginxinc/nginx-unprivileged@sha256:7377697a821c131a924a7105fafbe7414db4e9fcc77a6f08f776f33f141ec3f8
+  34 │           ports:
+  35 │             - name: http
+  36 │               containerPort: 8080
+  37 │           securityContext:
+  38 │             allowPrivilegeEscalation: false
+  39 │             privileged: false
+  40 └             readOnlyRootFilesystem: true
+  ..
+────────────────────────────────────────
+
+
+KSV-0125 (MEDIUM): Container nginx in deployment secure-nginx (namespace: security-assessment) uses an image from an untrusted registry.
+════════════════════════════════════════
+Ensure that all containers use images only from trusted registry domains.
+
+See https://avd.aquasec.com/misconfig/ksv-0125
+────────────────────────────────────────
+ hardened-nginx.yaml:32-57
+────────────────────────────────────────
+  32 ┌         - name: nginx
+  33 │           image: docker.io/nginxinc/nginx-unprivileged@sha256:7377697a821c131a924a7105fafbe7414db4e9fcc77a6f08f776f33f141ec3f8
+  34 │           ports:
+  35 │             - name: http
+  36 │               containerPort: 8080
+  37 │           securityContext:
+  38 │             allowPrivilegeEscalation: false
+  39 │             privileged: false
+  40 └             readOnlyRootFilesystem: true
+  ..
+────────────────────────────────────────

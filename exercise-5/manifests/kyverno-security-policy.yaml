@@ -1,0 +1,27 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: require-nonroot-no-privileged
+spec:
+  validationActions:
+    - Deny
+  matchConstraints:
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: security-assessment
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["pods"]
+  validations:
+    - message: "Pods must run as non-root and must not use privileged containers."
+      expression: |
+        object.spec.?securityContext.?runAsNonRoot.orValue(false) == true &&
+        object.spec.containers.all(c,
+          c.?securityContext.?privileged.orValue(false) == false &&
+          c.?securityContext.?runAsNonRoot.orValue(true) == true
+        ) &&
+        object.spec.?initContainers.orValue([]).all(c,
+          c.?securityContext.?privileged.orValue(false) == false
+        )

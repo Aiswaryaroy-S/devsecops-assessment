@@ -1,0 +1,29 @@
+Hardened nginx image verification
+
+Image:
+docker.io/nginxinc/nginx-unprivileged
+
+Version tag used during initial deployment:
+1.28-alpine
+
+Verified image digest:
+sha256:7377697a821c131a924a7105fafbe7414db4e9fcc77a6f08f776f33f141ec3f8
+
+Manifest:
+manifests/hardened-nginx.yaml
+
+Deployment:
+secure-nginx in namespace security-assessment
+
+Rollout:
+kubectl rollout status deployment/secure-nginx -n security-assessment
+
+Result:
+deployment "secure-nginx" successfully rolled out
+
+Runtime verification:
+Configured image reference and running container imageID
+both returned the same SHA-256 digest.
+
+Conclusion:
+The running workload uses the digest-pinned image.

@@ -79,3 +79,21 @@ See [docs/remediation-examples.md](docs/remediation-examples.md) for two before-
 
 1. SQL injection prevention using parameterized queries, validated with the custom Semgrep rule.
 2. Container privilege reduction by switching from the default root user to a dedicated non-root user. This configuration example still requires independent image-scan and runtime validation.
+
+## Assessment Exercises
+
+| Exercise | Topic | Documentation |
+|---|---|---|
+| 1 | DevSecOps CI/CD, SAST, image scanning, SBOM, DAST and Cosign | [Project Overview](README.md) |
+| 2 | PKI, OpenBao and Dynamic Database Credentials | [Exercise 2](exercise-2/README.md) |
+| 3 | Python Security Scanning Gate and Unit Tests | [Exercise 3](exercise-3/README.md) |
+| 4 | MITRE Caldera Research and Safe ATT&CK Ability Mapping | [Exercise 4](exercise-4/README.md) |
+| 5 | Kubernetes Security Hardening, RBAC and Policy Validation | [Exercise 5](exercise-5/README.md) |
+| 6 | Secure AI-Enabled Kubernetes Platform Architecture | [Architecture](exercise-6/architecture.md) · [Diagram](exercise-6/architecture-diagram.md) |
+| 7 | AI Security Tools, Threat Scenarios and Test Planning | [Exercise 7](exercise-7/README.md) |
+
+## Additional Documentation
+
+- [Security Decision Table](docs/decision-table.md)
+- [Security Remediation Examples](docs/remediation-examples.md)
+- [AI Assistance Declaration](docs/ai-assistance.md)

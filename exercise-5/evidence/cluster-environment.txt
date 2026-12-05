@@ -1,0 +1,18 @@
+=== Kubernetes Client ===
+Client Version: v1.36.1
+Kustomize Version: v5.8.1
+=== Cluster Context ===
+kind-assessment
+=== Cluster Nodes ===
+NAME                       STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION                      CONTAINER-RUNTIME
+assessment-control-plane   Ready    control-plane   24h   v1.34.0   172.18.0.2    <none>        Debian GNU/Linux 12 (bookworm)   6.18.58.1-microsoft-standard-WSL2   containerd://2.1.3
+=== CNI ===
+NAME      DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR            AGE   CONTAINERS    IMAGES                                          SELECTOR
+kindnet   1         1         1       1            1           kubernetes.io/os=linux   24h   kindnet-cni   docker.io/kindest/kindnetd:v20250512-df8de77b   app=kindnet
+docker.io/kindest/kindnetd:v20250512-df8de77b
+=== Assessment Workload ===
+NAME                            READY   STATUS    RESTARTS   AGE    IP           NODE                       NOMINATED NODE   READINESS GATES
+secure-nginx-67c498dd9f-54lgj   1/1     Running   0          2m2s   10.244.0.6   assessment-control-plane   <none>           <none>
+=== NetworkPolicy ===
+NAME                  POD-SELECTOR       AGE
+secure-nginx-policy   app=secure-nginx   63s

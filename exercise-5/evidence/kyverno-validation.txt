@@ -1,0 +1,20 @@
+Kyverno admission policy validation
+
+Policy: require-nonroot-no-privileged
+Namespace scope: security-assessment
+Validation mode: kubectl server-side dry-run
+
+Test 1 - Compliant Pod
+Manifest: manifests/kyverno-allowed-test.yaml
+Expected: ALLOW
+Result: PASS
+Output: pod/kyverno-allowed-test created (server dry run)
+
+Test 2 - Privileged root Pod
+Manifest: manifests/kyverno-denied-test.yaml
+Expected: DENY
+Result: PASS
+Output: Admission webhook denied the request because the Pod violated the non-root and no-privileged policy.
+
+Safety:
+Both tests used server-side dry-run. Neither test Pod was deployed.

@@ -1,0 +1,27 @@
+kube-bench security assessment
+
+Execution status: Not executed
+
+Reason:
+This assessment uses a single-node kind cluster running inside Docker.
+The control-plane and worker components are containerised, and the
+environment does not represent a production Kubernetes node.
+
+kube-bench purpose:
+kube-bench checks Kubernetes components and node configuration against
+the CIS Kubernetes Benchmark. Checks may include API server, controller
+manager, scheduler, etcd, kubelet and control-plane file permissions.
+
+Limitations in this lab:
+- kind uses containerised Kubernetes nodes.
+- Host-level paths and service configuration differ from a production node.
+- Some CIS checks may be not applicable or produce misleading results.
+- A passing result would not establish production compliance.
+
+Production recommendation:
+Run a version-compatible kube-bench release on representative
+Kubernetes control-plane and worker nodes. Review failed and
+not-applicable checks, document exceptions, and remediate findings
+through infrastructure configuration management.
+
+No production compliance claim is made from this local lab.

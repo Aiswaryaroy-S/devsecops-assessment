@@ -1,0 +1,6 @@
+subject=CN=app.lab.example.com
+issuer=CN=RLogics Lab Root CA
+notBefore=Dec  5 11:49:08 2026 GMT
+notAfter=Dec  6 11:49:38 2026 GMT
+X509v3 Subject Alternative Name:
+    DNS:app.lab.example.com

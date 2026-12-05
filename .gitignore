@@ -20,3 +20,8 @@ venv/
 # Cosign private key and downloaded binary
 cosign/cosign.key
 cosign-linux-amd64
+
+# Additional private keys and credentials
+*.key
+token*
+creds

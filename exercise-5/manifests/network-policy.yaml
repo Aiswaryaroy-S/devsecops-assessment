@@ -1,0 +1,21 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: secure-nginx-policy
+  namespace: security-assessment
+spec:
+  podSelector:
+    matchLabels:
+      app: secure-nginx
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: security-assessment
+      ports:
+        - protocol: TCP
+          port: 8080
+  egress: []
