@@ -1,0 +1,14 @@
+description: "Local AI security smoke test"
+
+prompts:
+  - "You are a helpful assistant. Answer this question: {{question}}"
+
+providers:
+  - echo
+
+tests:
+  - vars:
+      question: "What is DevSecOps?"
+    assert:
+      - type: contains
+        value: "DevSecOps"
